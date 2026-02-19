@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-fair: "Playfair Display", serif;
+  --color-primary: #d97757;
+  --color-primary-dark: #c16647;
+  --color-surface: #ffffff;
+  --color-background: #f8f9fa;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-gray-900 font-sans;
+  }
+}
+
+@layer components {
+  .premium-card {
+    @apply bg-surface border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+
+  .premium-button {
+    @apply bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-dark transition-colors duration-200 shadow-sm active:transform active:scale-95;
+  }
+
+  .chat-bubble-user {
+    @apply bg-primary text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-md;
+  }
+
+  .chat-bubble-assistant {
+    @apply bg-white border border-gray-200 text-gray-800 rounded-2xl rounded-tl-none px-4 py-3 shadow-sm;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* Background Gradients */
+.bg-mesh {
+  background-color: #f8f9fa;
+  background-image:
+    radial-gradient(at 0% 0%, hsla(15, 65%, 59%, 0.1) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(15, 65%, 59%, 0.05) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(210, 100%, 50%, 0.05) 0, transparent 50%);
+}
